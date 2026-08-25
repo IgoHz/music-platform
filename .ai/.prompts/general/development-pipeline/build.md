@@ -1,47 +1,26 @@
-Goal
+# BUILD
 
-Implement the approved implementation plan.
+## Objective
 
-The approved implementation plan is the source of truth.
+Implement the approved plan completely and incrementally.
 
-Follow the engineering philosophy defined in AGENTS.md.
+## Required Skills
 
-Focus this prompt on disciplined execution.
+Load:
 
-────────────────────────────
-REQUIRED SKILLS
-────────────────────────────
-
-This is an implementation session.
-
-The following skills are required for this Build phase:
-
-- execution-control
 - feature-development
 - incremental-development
-- project-consistency
-- mcp-usage
+- execution-control
 
-Load and apply these skills before implementation.
+Load technology-specific or quality skills only when relevant:
 
-Also load applicable technology and quality skills when required by the
-implementation, such as:
-
-- testing
 - debugging
+- testing
 - refactoring
 - performance
-- React
-- Next.js
-- TypeScript
+- technology-specific skills
 
-Do not assume that mentioning a skill name means its contents are loaded.
-
-────────────────────────────
-REQUIRED MCPS
-────────────────────────────
-
-Before implementing a non-trivial change, search the memory-engine MCP server for relevant project context. After completing a durable architectural decision or important fix, store a concise memory with memory_store. Do not store transient progress or secrets.
+Do not load unrelated skills automatically.
 
 ────────────────────────────
 SCOPE
@@ -59,22 +38,23 @@ Do not:
 
 Only deviate from the approved plan if the actual repository state makes implementation impossible.
 
-────────────────────────────
-EXECUTION MODEL
-────────────────────────────
+## Execution Model
 
-Treat the implementation plan as final.
+1. Read the approved plan.
+2. Read the current execution state if present.
+3. Determine the next incomplete plan step.
+4. Inspect only the relevant files and repository patterns.
+5. Implement the step.
+6. Validate it.
+7. Repair locally discovered issues.
+8. Update execution state.
+9. Continue with the next incomplete step.
 
-Assume:
+Do not stop after an increment or checkpoint.
 
-- requirements are approved
-- architecture is approved
-- implementation order is approved
-- ownership boundaries are approved
-
-Your responsibility is execution.
-
-Do not revisit previously approved decisions unless the repository directly contradicts them.
+Do not restart repository analysis unless the current repository state
+contradicts the plan or a material implementation question cannot be resolved
+locally.
 
 ────────────────────────────
 EXECUTION CHECKPOINT
@@ -315,25 +295,49 @@ If all answers are NO:
 
 Do not return a completion summary at an intermediate checkpoint.
 
-────────────────────────────
-BUILD TERMINATION GATE
-────────────────────────────
+## Completion Gate
 
-Build may terminate only when the completion gate defined in AGENTS.md
-has passed.
+The build phase ends only when:
 
-Before terminating:
+- every approved plan step is complete;
+- requested behavior is implemented;
+- applicable validation passes;
+- known implementation issues are resolved;
+- affected changes have been reviewed;
+- no approved work remains.
 
-- verify all approved plan requirements are implemented;
-- verify all implementation steps are complete;
-- verify affected imports and references resolve;
-- run applicable typecheck/lint/tests;
-- verify no known in-scope issues remain;
-- review the final diff for unintended changes;
-- update .ai-memory/execution-state.md with state: completed.
+If any condition is false, continue implementation.
 
-If the completion gate has not passed:
+Do not summarize partial progress as completion.
 
-- do not terminate;
-- record the remaining work in execution-state.md;
-- continue with the next action.
+## Workspace and Git
+
+Before implementation, inspect the current repository state with:
+
+- git rev-parse --show-toplevel
+- git status --short
+
+Do not stash, reset, clean, restore, checkout, or switch existing changes.
+
+Do not inspect a full git diff unless the current task requires it.
+
+Existing unrelated changes must be preserved.
+
+## Context Efficiency
+
+Prefer targeted inspection.
+
+For the current increment:
+
+- read the affected files;
+- read the closest analogous implementation;
+- inspect directly relevant dependencies.
+
+Do not repeatedly:
+
+- enumerate the entire repository;
+- reread completed feature areas;
+- dump complete files;
+- reconstruct the entire task history.
+
+Repository state and execution-state.md are sufficient to reconstruct progress.

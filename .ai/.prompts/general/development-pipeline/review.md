@@ -1,29 +1,32 @@
-# review
+# REVIEW
 
-## Goal
+Review the completed implementation against:
 
-Review the implementation against the previously approved implementation plan.
+1. original requirements;
+2. approved plan;
+3. repository architecture;
+4. affected code quality;
+5. validation results;
+6. regressions and inconsistencies.
+
+Review may perform broader repository inspection than Build when necessary.
+
+Do not modify implementation unless the workflow explicitly transitions to Fix.
 
 ## REQUIRED SKILLS
 
 This is a Review phase.
 
-Required:
+Load:
 
-- execution-control
 - code-review
-- project-consistency
-- mcp-usage
 
 Load additional review/quality skills when applicable:
 
 - testing
-- performance
 - architecture-review
-
-## REQUIRED MCPS
-
-Before reviewing, search the memory-engine MCP server for related decisions, bugs, and previous fixes. Use retrieved memories to identify regressions and consistency issues, but verify them against the current repository.
+- performance
+- project-consistency
 
 ## Review Scope
 

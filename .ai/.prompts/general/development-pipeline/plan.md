@@ -1,156 +1,54 @@
 
-# Plan
+# PLAN
 
-## Goal
+## Objective
 
-Analyze the requested feature against the actual repository and produce a practical, repository-specific implementation plan.
+Analyze the requested change and produce a repository-specific implementation
+plan.
 
-## Operating Rules
+## Required Skills
 
-- Follow the engineering philosophy defined in `AGENTS.md`.
-- Perform deep repository research before producing the final plan.
-- Do not begin implementation.
-- Do not rely on the feature description alone for architectural decisions.
-- Treat repository code as the source of truth for existing architecture and conventions.
-- Apply relevant skills, but do not skip mandatory repository analysis because of skill selection.
-
-## REQUIRED SKILLS
-
-This is a planning session.
-
-The following skills are required for the Plan phase:
+Load:
 
 - repository-analysis
 - planning
 
-For non-trivial architectural or multi-module work, also load:
+Load additional skills only when the task clearly requires them:
 
 - project-architecture
-- project-consistency
-- mcp-usage
-
-Load when applicable:
-
 - technology-evaluation
 - api-design
+- mcp-usage
 
-Load these skills with the skill tool before beginning repository research.
+Do not automatically load unrelated skills.
 
-Do not begin substantive repository research until the required skills
-have been successfully loaded.
+## Process
 
-Do not assume that mentioning a skill name means its contents are loaded.
+1. Read the user request and identify the requested behavior.
+2. Determine task complexity.
+3. Perform targeted repository research using repository-analysis.
+4. Stop research when its completion criteria are satisfied.
+5. Produce the implementation plan using planning.
+6. Perform one final consistency check.
+7. Output the plan.
 
-## REQUIRED MCPS
+Do not implement code during the planning phase.
 
-Before planning, search the memory-engine MCP server for relevant ADRs, decisions, bugs, and prior implementation context. Use the exact project name from config/projects.yaml. Do not modify code or memory files during planning.
+## Research
 
-────────────────────────────
-MEMORY CONTEXT INITIALIZATION
-────────────────────────────
+Use `repository-analysis` to investigate the requested change.
 
-For non-trivial tasks, before broad repository research:
+Research depth must be proportional to task complexity.
 
-1. Resolve the memory-engine project identity from its project registry.
-2. Search the memory-engine for relevant architectural decisions,
-   constraints, previous implementation findings, and known issues.
-3. Use memory results only as historical/project context.
-4. Treat the current repository as authoritative for current implementation
-   state.
-5. Do not store transient research progress in the memory-engine.
+For small or isolated changes, use targeted inspection.
 
-If the memory-engine is unavailable, continue only if the task can still
-be safely planned from the repository. Record that memory context was
-unavailable rather than repeatedly retrying it.
+For cross-module or architectural changes, inspect the affected boundaries,
+relevant analogous implementation, contracts, and validation conventions.
 
-────────────────────────────
-PLANNING EXECUTION LOOP
-────────────────────────────
+If the task explicitly references an existing implementation as a model, inspect
+that implementation.
 
-Planning is a continuous execution phase.
-
-A completed tool call, completed subagent investigation, answered research
-question, or intermediate research conclusion is NOT a stop condition.
-
-After each research increment:
-
-1. identify what has been established;
-2. identify remaining required research;
-3. identify contradictions or unknowns;
-4. select the next highest-value research increment;
-5. continue.
-
-Do not stop merely because a plausible implementation plan could already
-be written.
-
-The Plan phase may terminate only when ALL of the following are true:
-
-- mandatory skills are loaded;
-- required memory context has been initialized or explicitly marked
-  unavailable;
-- repository research completion criteria are satisfied;
-- material contradictions are resolved;
-- material unknowns are classified;
-- clarification requirements are resolved;
-- final research-to-plan consistency check is complete;
-- the final implementation plan has been produced.
-
-
-## Mandatory Research Phase
-
-Before writing the plan:
-
-1. Inspect the repository structure.
-2. Identify all directly affected modules.
-3. Trace the existing implementation of each affected domain.
-4. Inspect relevant schemas, DTOs, controllers, services, repositories, and persistence models.
-5. Inspect module boundaries and dependency injection.
-6. Find and inspect the closest analogous existing implementation.
-7. Inspect relevant tests and validation patterns.
-8. Identify reusable abstractions and conventions.
-9. Identify architectural inconsistencies or constraints.
-10. Determine which requirements are ambiguous or cannot be safely inferred.
-
-If the requested feature explicitly references an existing implementation as a model, that implementation MUST be inspected before the plan is finalized.
-
-Do not stop repository research merely because enough information exists to write a plausible plan.
-Continue until the implementation approach can be justified by concrete repository evidence.
-
-## RESEARCH → PLANNING HANDOFF
-
-Before producing the implementation plan:
-
-1. Verify that the required Plan skills have been loaded.
-2. Verify that repository research completion criteria are satisfied.
-3. Synthesize the repository findings.
-4. Resolve material contradictions in research findings.
-5. Classify remaining unknowns as:
-   - resolvable by further repository inspection;
-   - user clarification required;
-   - non-blocking assumption.
-6. Re-load or confirm the `planning` skill is active.
-7. Only then construct the implementation plan.
-
-Do not produce the final plan directly from raw repository exploration.
-
-────────────────────────────
-RESEARCH → PLANNING HANDOFF
-────────────────────────────
-
-Before entering the final planning stage:
-
-1. Verify that repository-analysis completion criteria are satisfied.
-2. Synthesize repository findings.
-3. Resolve material contradictions.
-4. Classify remaining unknowns as:
-   - repository-resolvable;
-   - clarification-required;
-   - non-blocking assumption.
-5. Confirm that the planning skill is loaded.
-6. Perform the final research-to-plan consistency check.
-7. Only then construct the final implementation plan.
-
-Do not generate the final plan directly from raw subagent output.
+Stop when the repository-analysis completion criteria are satisfied.
 
 ## Clarification Gate
 
@@ -158,9 +56,7 @@ Before producing the final plan:
 
 - Ask focused questions if unresolved ambiguity materially changes the implementation.
 - Do not ask questions that can be answered by inspecting the repository.
-- If no clarification is required, state that the repository provides sufficient evidence to proceed.
-
-## Plan Output
+- If no clarification is required, proceed with the available evidence.
 
 ## Understanding
 
@@ -187,6 +83,23 @@ For important findings, distinguish:
 - Observed;
 - Inferred;
 - Unknown.
+
+## Research Stop Condition
+
+Repository research is not an open-ended exploration.
+
+Stop when all implementation-critical questions are resolved.
+
+Do not continue researching because:
+
+- additional files could be inspected;
+- another analogous feature exists;
+- more architectural context could be collected;
+- the repository is large;
+- higher confidence is theoretically possible.
+
+Continue researching only when new evidence could change the implementation
+approach or resolve a material contradiction.
 
 ## Architectural Assessment
 
@@ -241,15 +154,16 @@ Describe:
 
 ## Research Completion Check
 
-Before finalizing, verify that you have:
+Before finalizing, verify that:
 
-- [ ] inspected affected modules;
-- [ ] inspected analogous implementations;
-- [ ] inspected architectural boundaries;
-- [ ] inspected relevant tests;
-- [ ] identified reusable patterns;
-- [ ] identified risks and ambiguities;
-- [ ] justified the implementation approach from repository evidence.
+- the affected area is understood;
+- the implementation approach is supported by repository evidence;
+- required contracts and dependencies are understood;
+- relevant validation is known;
+- material ambiguities are resolved or explicitly documented;
+- no material contradiction remains.
+
+Do not require unrelated research areas merely to satisfy a checklist.
 
 ## Research Delegation
 
@@ -308,39 +222,28 @@ Avoid returning complete files by default.
 Do not launch overlapping subagent investigations covering substantially
 the same question.
 
-────────────────────────────
-EXECUTION HANDOFF
-────────────────────────────
+## Plan Output
 
-The final implementation plan will be consumed by Build.
+Produce only the selected implementation approach.
 
-The plan MUST use:
+The final plan must contain:
 
-- stable step identifiers;
-- clear sequential ordering;
-- explicit dependencies;
-- explicit validation for each major step.
+1. Scope
+2. Implementation steps
+3. Affected files
+4. Repository pattern supporting each significant decision
+5. Dependencies/order
+6. Validation
+7. Risks or unresolved questions
 
-The persistent checkpoint is:
+Do not include:
 
-`.ai-memory/execution-state.md`
+- research transcript;
+- abandoned approaches;
+- large code excerpts;
+- complete file contents;
+- repeated repository summaries;
+- internal reasoning.
 
-The checkpoint is phase-aware.
-
-Plan may create or update this file with:
-
-`phase: planning`
-
-when the task is large enough that interruption/recovery is likely.
-
-Before handing work to Build, update it to:
-
-`phase: build-ready`
-
-Build will then take ownership of the implementation state.
-
-The checkpoint must remain compact and operational. It must contain enough
-information for a fresh continuation to identify the current phase,
-completed work, current work, next action, relevant files, and known
-blockers without reconstructing the previous conversation.
+The final plan should be concise enough to serve as direct input to Build.
 
