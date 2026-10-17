@@ -18,9 +18,9 @@ The main goals of the current implementation are:
 
 ### High-level layout
 
-- `client/` — Next.js App Router application
-- `server/` — NestJS REST API with MongoDB persistence
-- Root workspace — shared documentation and licensing
+- `apps/client/` — Next.js App Router application
+- `apps/server/` — NestJS REST API with MongoDB persistence
+- Root — pnpm workspace, Turborepo orchestration, shared documentation, and licensing
 
 ### Frontend architecture
 
@@ -107,7 +107,7 @@ The server is a **NestJS** application exposing a compact REST API with MongoDB 
 
 #### File handling
 
-Uploaded files are written directly to the server filesystem under `server/src/static/<type>/`. The stored path is persisted in MongoDB as a string such as `picture/<uuid>.png` or `audio/<uuid>.mp3`.
+Uploaded files are written directly to the server filesystem under `apps/server/src/static/<type>/`. The stored path is persisted in MongoDB as a string such as `picture/<uuid>.png` or `audio/<uuid>.mp3`.
 
 ### End-to-end flow
 
@@ -170,10 +170,11 @@ Uploaded files are written directly to the server filesystem under `server/src/s
 
 ### Root
 
+- `package.json`, `pnpm-workspace.yaml`, and `turbo.json` — workspace and task orchestration
 - `README.md` — project overview and development documentation
 - `LICENSE` — MIT license
 
-### Client
+### Client (`apps/client`)
 
 - `src/app/` — route pages and root layout
 - `src/components/` — shared UI primitives and reusable elements
@@ -181,7 +182,7 @@ Uploaded files are written directly to the server filesystem under `server/src/s
 - `src/lib/` — shared helpers and utility functions
 - `src/providers/` — React Query provider
 
-### Server
+### Server (`apps/server`)
 
 - `src/app.module.ts` — root module and global configuration
 - `src/tracks/` — track and comment controllers, services, DTOs, and schemas
@@ -196,12 +197,18 @@ Uploaded files are written directly to the server filesystem under `server/src/s
 - pnpm
 - MongoDB running locally on `mongodb://localhost:27017`
 
+Install dependencies once from the repository root:
+
+```bash
+pnpm install
+```
+
+Start both development servers together with `pnpm dev`, or start one app with `pnpm --filter server dev` / `pnpm --filter client dev`.
+
 ### Start the backend
 
 ```bash
-cd server
-pnpm install
-pnpm run start:dev
+pnpm --filter server start:dev
 ```
 
 The API will start on `http://localhost:4000` by default.
@@ -209,9 +216,7 @@ The API will start on `http://localhost:4000` by default.
 ### Start the frontend
 
 ```bash
-cd client
-pnpm install
-pnpm dev
+pnpm --filter client dev
 ```
 
 The client will run on `http://localhost:3000` by default.
@@ -222,7 +227,7 @@ The current implementation relies on defaults, but the following values are expe
 
 - `CLIENT_URL` — allowed frontend origin for CORS; defaults to `http://localhost:3000`
 - `PORT` — backend port; defaults to `4000`
-- `NEXT_PUBLIC_BACKEND_URL` — used by the client to build static asset URLs; the local client config in `client/.env` is `http://localhost:4000/`
+- `NEXT_PUBLIC_BACKEND_URL` — used by the client to build static asset URLs; the local client config in `apps/client/.env` is `http://localhost:4000/`
 
 > The current backend uses a hardcoded MongoDB connection string: `mongodb://localhost:27017/music-platform`.
 

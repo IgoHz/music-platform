@@ -9,8 +9,7 @@
     "lint": "eslint",
     "type-check": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
-    "format-check": "prettier --check \"src/**/*.{ts,tsx}\"",
-    "prepare": "husky"
+    "format-check": "prettier --check \"src/**/*.{ts,tsx}\""
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -36,7 +35,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
-    "husky": "^9.1.7",
     "prettier": "^3.8.3",
     "tailwindcss": "^4",
     "typescript": "^5"
