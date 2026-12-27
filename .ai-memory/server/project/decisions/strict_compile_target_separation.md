@@ -1,8 +1,11 @@
+---
+id: server-project-decisions-strict-compile-target-separation
 title: StrictCompileTargetSeparation
 category: decisions
 confidence: high
 stability: high
-tags: typescript, build, deployment
+tags: [typescript, build, deployment]
+dependencies: []
 ---
 Rule
 Compile and manage dependency artifacts using distinct and explicit build configurations for runtime versus development/build targets, ensuring that only necessary code paths and dependencies are present in the final deployment artifact.

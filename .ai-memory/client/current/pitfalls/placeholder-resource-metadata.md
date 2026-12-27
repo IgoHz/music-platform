@@ -1,8 +1,11 @@
+---
+id: client-current-pitfalls-placeholder-resource-metadata
 title: Placeholder Metadata in Dynamic Routes
 category: pitfalls
 confidence: high
 stability: high
-tags: seo, metadata, generateMetadata
+tags: [seo, metadata, generateMetadata]
+dependencies: []
 ---
 Rule
 Do not publish placeholder titles or descriptions on resource pages that can resolve real data.

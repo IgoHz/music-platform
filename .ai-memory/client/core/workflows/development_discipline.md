@@ -1,8 +1,11 @@
+---
+id: client-core-workflows-development-discipline
 title: Plan-Driven Development Cadence
 category: workflows
 confidence: high
 stability: high
 tags: [workflow, planning, discipline]
+dependencies: []
 ---
 ## Rule
 Development cycles must enforce a mandatory sequence: Requirement Definition $\to$ Architecture Planning $\to$ Implementation $\to$ Structured Review. Implementation (BUILD) is never permitted before documented plan approval (THINK $\to$ REVIEW).

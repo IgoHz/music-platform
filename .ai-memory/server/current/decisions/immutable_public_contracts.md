@@ -1,8 +1,11 @@
+---
+id: server-current-decisions-immutable-public-contracts
 title: Immutable Public Contracts
 category: decisions
 confidence: high
 stability: high
-tags: contract-stability, immutability, governance
+tags: [contract-stability, immutability, governance]
+dependencies: []
 ---
 Rule
 Core API signatures, data schemas, and workflow steps are immutable versioned agreements; deviations require formal impact analysis and stakeholder sign‑off.

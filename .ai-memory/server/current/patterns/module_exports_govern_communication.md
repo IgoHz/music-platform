@@ -1,8 +1,11 @@
+---
+id: server-current-patterns-module-exports-govern-communication
 title: Module Exports Govern Communication
 category: patterns
 confidence: high
 stability: high
-tags: nestjs, architecture, encapsulation
+tags: [nestjs, architecture, encapsulation]
+dependencies: []
 ---
 Rule
 A consuming module must only import and rely on a provider module's explicitly exported definitions (e.g., CommentsModule exporting CommentsService), prohibiting direct resource (schema/repository) imports between feature modules.

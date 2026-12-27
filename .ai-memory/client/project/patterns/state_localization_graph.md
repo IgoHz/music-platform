@@ -1,8 +1,11 @@
+---
+id: client-project-patterns-state-localization-graph
 title: Localized State Graph Management
 category: patterns
 confidence: high
 stability: high
-tags: state, immutability, scope
+tags: [state, immutability, scope]
+dependencies: []
 ---
 Rule
 Complex application state management must be aggressively partitioned and contained within the scope of the nearest relevant feature boundary, relegating global state to only essential, immutable, aggregated values.

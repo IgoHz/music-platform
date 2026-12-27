@@ -1,8 +1,11 @@
+---
+id: client-current-patterns-metadata-composition-ownership
 title: Centralized Metadata Composition
 category: patterns
 confidence: high
 stability: high
-tags: seo, metadata, nextjs
+tags: [seo, metadata, nextjs]
+dependencies: []
 ---
 Rule
 Keep shared metadata defaults in a single composable helper, and let layouts or pages supply only route-specific overrides and dynamic fields.

@@ -1,8 +1,11 @@
+---
+id: server-current-pitfalls-circular-dependency-hazard
 title: Circular Dependency Hazard
 category: pitfalls
 confidence: medium
 stability: medium
-tags: circular-dependency, coupling, modularity
+tags: [circular-dependency, coupling, modularity]
+dependencies: []
 ---
 Rule
 Import cycles between feature modules create hidden coupling that blocks incremental builds and masks state‑synchronization bugs.

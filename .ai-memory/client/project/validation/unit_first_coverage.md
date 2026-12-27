@@ -1,8 +1,11 @@
+---
+id: client-project-validation-unit-first-coverage
 title: Unit-First Validation Requirement
 category: validation
 confidence: high
 stability: high
-tags: testing, coverage, business-logic
+tags: [testing, coverage, business-logic]
+dependencies: []
 ---
 Rule
 Before integrating a feature for broader testing, any piece of code containing complex business logic or non-trivial data transformation must be covered by isolated, dedicated unit tests.

@@ -1,8 +1,11 @@
+---
+id: server-current-decisions-logic-must-be-managed-by-services
 title: Logic Must Be Managed By Services
 category: decisions
 confidence: high
 stability: high
-tags: architecture, separation-of-concern
+tags: [architecture, separation-of-concern]
+dependencies: []
 ---
 Rule
 All public-facing business logic must be exclusively executed within a dedicated service layer; no controller or handler should directly access or execute business logic, adhering to the principle of Separation of Concerns.

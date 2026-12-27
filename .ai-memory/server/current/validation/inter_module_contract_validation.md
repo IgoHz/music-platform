@@ -1,8 +1,11 @@
+---
+id: server-current-validation-inter-module-contract-validation
 title: Inter-Module Contract Validation
 category: validation
 confidence: high
 stability: high
-tags: testing, contract, correctness
+tags: [testing, contract, correctness]
+dependencies: []
 ---
 Rule
 Validation must include checking that all consumed contracts (type definitions, API signatures) are present, exported, and consistently used across module boundaries before integration testing.

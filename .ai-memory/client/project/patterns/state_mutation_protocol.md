@@ -1,8 +1,11 @@
+---
+id: client-project-patterns-state-mutation-protocol
 title: Explicit State Mutation Protocol
 category: patterns
 confidence: high
 stability: high
-tags: workflow, predictability
+tags: [workflow, predictability]
+dependencies: []
 ---
 Rule
 Any workflow that results in a change to domain state must traverse a mandatory, traceable cycle: (Event $\to$ Handler $\to$ Dispatch $\to$ State Update $\to$ UI Re-render).

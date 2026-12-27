@@ -1,8 +1,11 @@
+---
+id: server-project-architecture-encapsulated-domain-ownership-boundary
 title: EncapsulatedDomainOwnershipBoundary
 category: architecture
 confidence: high
 stability: high
-tags: modular, state, ownership
+tags: [modular, state, ownership]
+dependencies: []
 ---
 Rule
 Core functionalities must be isolated within self-contained feature modules. These modules must own all related operational logic, constants, and data access points, preventing external state manipulation.

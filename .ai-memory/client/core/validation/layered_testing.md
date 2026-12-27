@@ -1,8 +1,11 @@
+---
+id: client-core-validation-layered-testing
 title: Principle of Test Hierarchy
 category: validation
 confidence: high
 stability: high
 tags: [testing, quality, regression]
+dependencies: []
 ---
 ## Rule
 Unit tests are mandatory for all business logic complexity. Integration testing should be limited to validating the stable, top-level interaction contracts, reserving E2E testing only for critical user paths.

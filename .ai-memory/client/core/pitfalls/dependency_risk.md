@@ -1,8 +1,11 @@
+---
+id: client-core-pitfalls-dependency-risk
 title: Resilient Dependency Modeling
 category: pitfalls
 confidence: high
 stability: high
 tags: [resilience, dependencies, failure-handling]
+dependencies: []
 ---
 ## Rule
 Any service or external dependency must be treated as unstable. All critical functionality dependent on external inputs must implement circuit breakers, sensible timeouts, and defined graceful degradation paths.

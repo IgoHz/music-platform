@@ -1,8 +1,11 @@
+---
+id: client-project-pitfalls-component-logic-leakage
 title: Feature Logic Leakage
 category: pitfalls
 confidence: high
 stability: high
-tags: architecture, separation-of-concern
+tags: [architecture, separation-of-concern]
+dependencies: []
 ---
 Rule
 Component presentation layers must rigorously avoid embedding complex business logic, data fetching mechanisms, or state manipulation code.

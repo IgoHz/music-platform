@@ -1,8 +1,11 @@
+---
+id: client-project-patterns-api-abstraction-layer
 title: Mandatory API Gateway Layering
 category: patterns
 confidence: high
 stability: high
-tags: data-fetching, contracts, isolation
+tags: [data-fetching, contracts, isolation]
+dependencies: []
 ---
 Rule
 All data acquisition and service interaction details must be entirely encapsulated and mediated through explicit, versioned API abstraction modules. Consumers must only interact with this defined, stable data contract.

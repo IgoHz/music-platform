@@ -1,8 +1,11 @@
+---
+id: client-core-decisions-contract-stability
 title: Contract Stability
 category: decisions
 confidence: high
 stability: high
 tags: [contracts, immutability, governance]
+dependencies: []
 ---
 ## Rule
 Fundamental API signatures, data schemas, and workflow steps must be treated as immutable system agreements, requiring mandatory, formal impact analysis and stakeholder sign-off for any proposed deviation.

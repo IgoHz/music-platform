@@ -1,8 +1,11 @@
+---
+id: server-project-patterns-three-tier-service-contract-enforcement
 title: ThreeTierServiceContractEnforcement
 category: patterns
 confidence: high
 stability: high
-tags: dataflow, contract, separation-of-concern
+tags: [dataflow, contract, separation-of-concern]
+dependencies: []
 ---
 Rule
 All domain transactions must follow a strict, sequential data flow: API request payloads must pass through Data Transfer Objects (DTOs) for external validation, then through a dedicated Service layer for executing business logic, culminating in internal validation using schemas.

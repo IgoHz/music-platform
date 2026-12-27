@@ -1,8 +1,11 @@
+---
+id: server-current-validation-regression-test-protection
 title: Regression Test Protection
 category: validation
 confidence: high
 stability: high
-tags: testing, regression, safety
+tags: [testing, regression, safety]
+dependencies: []
 ---
 Rule
 Unit tests must cover all business logic; integration/E2E tests are supplemental and never the sole validator of correctness.

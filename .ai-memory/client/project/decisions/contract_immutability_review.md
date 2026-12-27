@@ -1,8 +1,11 @@
+---
+id: client-project-decisions-contract-immutability-review
 title: Core Contract Immortality Principle
 category: decisions
 confidence: high
 stability: high
-tags: governance, stability
+tags: [governance, stability]
+dependencies: []
 ---
 Rule
 Fundamental API signatures, centralized data model schemas, and inter-module communication protocols must be treated as non-negotiable agreements, requiring formal impact analysis for any proposed change.

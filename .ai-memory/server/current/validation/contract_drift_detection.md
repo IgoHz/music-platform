@@ -1,8 +1,11 @@
+---
+id: server-current-validation-contract-drift-detection
 title: Contract Drift Detection
 category: validation
 confidence: medium
 stability: medium
-tags: contracts, validation, safety
+tags: [contracts, validation, safety]
+dependencies: []
 ---
 Rule
 Pre‑integration validation must verify that any contract change is reflected in all consumers before merging to prevent silent mismatches.
